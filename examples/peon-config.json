@@ -1,0 +1,1167 @@
+{
+    "ignores": [
+        "**/peon-config.json",
+        "*.texconv",
+        "*.hlsli",
+        "**/smaa.hlsl"
+    ],
+    "rules":
+    [
+        {
+            "ruleName": "ZipScenarios",
+            "matcher": {
+                "type": "folderName",
+                "folderName": "scenarios"
+            },
+            "builder": {
+                "type": "zipFolder",
+                "destinationFolder": "scenarios",
+                "destinationExtension": "scenario"
+            }
+        },        
+        {
+            "ruleName": "CopyFont",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "font",
+                    "ttf"
+                ]    
+            },
+            "builder": {
+                "type": "copyFile",
+                "destinationFolder": "fonts"
+            }
+        },
+        {
+            "ruleName": "ConvertTexture",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "png",
+                    "tga",
+                    "smaa_dds"
+                ]
+            },
+            "builder": {
+                "type": "convertTexture",
+                "destinationFolder": "textures",
+                "destinationExtension": "dds",
+                "texConv": {
+                    "exeName": "texconv.exe",
+                    "formats": {
+                        "StandardColor": "BC7_UNORM",
+                        "MeshColor": "BC7_UNORM",
+                        "MeshOrm": "BC7_UNORM",
+                        "MeshNormal": "BC5_SNORM",
+                        "MeshMask": "BC7_UNORM",
+                        "Particle": "BC7_UNORM",
+                        "SMAAArea": "BC5_UNORM",
+                        "SMAASearch": "BC4_UNORM"
+                    }
+                },
+                "cmft": {
+                    "exeName": "cmft.exe",
+                    "textureTypes": [
+                        "SkyboxPanoramicColor"
+                    ]
+                }
+            }
+        },
+        {
+            "ruleName": "CopyTexture",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "dds"
+                ]    
+            },
+            "builder": {
+                "type": "copyFile",
+                "destinationFolder": "textures"
+            }
+        },
+        {
+            "ruleName": "CopyGui",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "gui"
+                ]    
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "gui"
+            }
+        },
+        {
+            "ruleName": "CopyBrush",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "brush"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "brushes",
+                "schemaFileName": "brush-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyShieldEffect",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "shield_effect"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "effects"
+            }
+        },
+        {
+            "ruleName": "CopyExhaustTrailEffect",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "exhaust_trail_effect"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "effects"
+            }
+        },
+        {
+            "ruleName": "CopyPlayer",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "player"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "entities",
+                "schemaFileName": "player-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyUnit",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "unit"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "entities",
+                "schemaFileName": "unit-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyWeapon",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "weapon"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "entities",
+                "schemaFileName": "weapon-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyExotic",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "exotic"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "entities",
+                "schemaFileName": "exotic-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyFormation",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "formation"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "entities",
+                "schemaFileName": "formation-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyFlightPattern",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "flight_pattern"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "entities",
+                "schemaFileName": "flight-pattern-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyNpcReward",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "npc_reward"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "entities",
+                "schemaFileName": "npc-reward-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyBuff",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "buff"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "entities",
+                "schemaFileName": "buff-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyBuff",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "action_data_source"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "entities",
+                "schemaFileName": "action-data-source-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyAbility",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "ability"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "entities",
+                "schemaFileName": "ability-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyUnitItem",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "unit_item"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "entities",
+                "schemaFileName": "unit-item-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyResearchSubject",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "research_subject"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "entities",
+                "schemaFileName": "research-subject-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyUnitSkin",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "unit_skin"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "entities",
+                "schemaFileName": "unit-skin-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyMeshMaterial",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "mesh_material"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "mesh_materials"
+            }
+        },
+        {
+            "ruleName": "CopyNamedColor",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "named_colors"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "colors"
+            }
+        },
+        {
+            "ruleName": "CopySkybox",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "skybox"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "skyboxes"
+            }
+        },
+        {
+            "ruleName": "CopyActionUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "action.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "action-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyGuiUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "gui.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "gui-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyGalaxyGeneratorUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "galaxy_generator.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "galaxy-generator-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyGameRendererUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "game_renderer.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "game-renderer-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyHudSkinUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "hud_skin.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "hud-skin-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyFrontEndUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "front_end.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "front-end-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyFutureOrbitUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "future_orbit.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "future-orbit-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyAttackTargetTypeGroupUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "attack_target_type_group.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "attack-target-type-group-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyCultureUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "culture.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "culture-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyNotificationUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "notification.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "notification-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyDebrisUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "debris.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "debris-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyPlanetUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "planet.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "planet-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyExoticUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "exotic.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "exotic-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyFormationUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "formation.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "formation-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyPlanetTrackUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "planet_track.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "planet-track-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyLootUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "loot.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "loot-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyMusicUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "music.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "music-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyMainViewUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "main_view.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "main-view-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyUnitBuildUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "unit_build.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "unit-build-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyPlayerUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "player.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "player-uniforms-schema.json"
+            }
+        },             
+        {
+            "ruleName": "CopyPlayerAiUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "player_ai.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "player-ai-uniforms-schema.json"
+            }
+        },             
+        {
+            "ruleName": "CopyPlayerColorUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "player_color.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "player-color-uniforms-schema.json"
+            }
+        },           
+        {
+            "ruleName": "CopyPlayerRaceUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "player_race.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "player-race-uniforms-schema.json"
+            }
+        },        
+        {
+            "ruleName": "CopyRandomSkyboxFillingUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "random_skybox_filling.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "random-skybox-fillings-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyResearchUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "research.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "research-uniforms-schema.json"
+            }
+        },           
+        {
+            "ruleName": "CopyScenarioUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "scenario.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "scenario-uniforms-schema.json"
+            }
+        },           
+        {
+            "ruleName": "CopySpecialOperationUnitUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "special_operation_unit.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "special-operation-unit-uniforms-schema.json"
+            }
+        },            
+        {
+            "ruleName": "CopyStrikecraftUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "strikecraft.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "strikecraft-uniforms-schema.json"
+            }
+        },            
+        {
+            "ruleName": "CopyTargetFilterUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "target_filter.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "target-filter-uniforms-schema.json"
+            }
+        },             
+        {
+            "ruleName": "CopyTutorialUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "tutorial.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "tutorial-uniforms-schema.json"
+            }
+        },        
+        {
+            "ruleName": "CopyUnitUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "unit.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "unit-uniforms-schema.json"
+            }
+        },        
+        {
+            "ruleName": "CopyUnitBarUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "unit_bar.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "unit-bar-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyUnitBuildUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "unit_built.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "unit-build-uniforms-schema.json"
+            }
+        },        
+        {
+            "ruleName": "CopyUnitMutationUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "unit_mutation.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "unit-mutation-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyUnitTagUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "unit_tag.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "unit-tag-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyUserInterfaceUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "user_interface.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "user-interface-uniforms-schema.json"
+            }
+        },        
+        {
+            "ruleName": "CopyWeaponUniforms",
+            "matcher": {
+                "type": "fileName",
+                "fileNames": [
+                    "weapon.uniforms"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "uniforms",
+                "schemaFileName": "weapon-uniforms-schema.json"
+            }
+        },
+        {
+            "ruleName": "CopyDeathSequence",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "death_sequence"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "death_sequences"
+            }
+        },   
+        {
+            "ruleName": "CopyDeathSequenceGroup",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "death_sequence_group"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "death_sequences"
+            }
+        },               
+        {
+            "ruleName": "CopyGravityWellProps",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "gravity_well_props"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "gravity_well_props"
+            }
+        },
+        {
+            "ruleName": "CopyBeamEffect",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "beam_effect"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "effects"
+            }
+        },
+        {
+            "ruleName": "CopyTextureAnimation",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "texture_animation"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "texture_animations"
+            }
+        },
+        {
+            "ruleName": "CopyCursor",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "cursor"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "cursors"
+            }
+        },
+        {
+            "ruleName": "CopyParticleEffect",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "particle_effect"
+                ]
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "effects"
+            }
+        },
+        {
+            "ruleName": "BuildMesh",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "mesh_json"
+                ]
+            },
+            "builder": {
+                "type": "runTool",
+                "destinationFolder": "meshes",
+                "destinationExtension": "mesh",
+                "toolName": "DataConverter.exe",
+                "toolArguments": ["--input_path", "{source}", "--output_path", "{destination}"]
+            }
+        },
+        {
+            "ruleName": "BuildLocalizedText",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "localized_text_csv"
+                ]
+            },
+            "builder": {
+                "type": "runTool",
+                "destinationFolder": "localized_text",
+                "destinationExtension": "localized_text",
+                "toolName": "LocalizedTextBuilder/LocalizedTextBuilder.exe",
+                "toolArguments": ["--input_path", "{source}", "--output_path", "{destination}"]
+            }
+        },        
+        {
+            "ruleName": "CompileShader",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "hlsl"
+                ]
+            },
+            "builder": {
+                "type": "compileShader",
+                "destinationFolder": "shaders",
+                "destinationExtension": "fxco",
+                "fxcExeName": "fxc.exe",
+                "vertexShader": {
+                    "postfixes": ["_vs", "VS"],
+                    "profile": "vs_5_0"
+                },
+                "pixelShader": {
+                    "postfixes": ["_ps", "PS"],
+                    "profile": "ps_5_0"
+                },
+                "computeShader": {
+                    "postfixes": ["_cs"],
+                    "profile": "cs_5_0"
+                },
+                "enableStrictMode": true,
+                "enableWarningsAsErrors": true,
+                "enableDebuggingInformation": false,
+                "enableOptimizations": true
+            }
+        },
+        {
+            "ruleName": "CopyVideo",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "webm"
+                ]    
+            },
+            "builder": {
+                "type": "copyFile",
+                "destinationFolder": "videos"
+            }
+        },
+        {
+            "ruleName": "CopySoundData",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "ogg"
+                ]    
+            },
+            "builder": {
+                "type": "copyFile",
+                "destinationFolder": "sounds"
+            }
+        },
+        {
+            "ruleName": "CopySound",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "sound"
+                ]    
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "sounds"
+            }
+        },
+        {
+            "ruleName": "CopyPlayerColorGroup",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "player_color_group"
+                ]    
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "player_colors"
+            }
+        },
+        {
+            "ruleName": "CopyPlayerIcon",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "player_icon"
+                ]    
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "player_icons"
+            }
+        },
+        {
+            "ruleName": "CopyPlayerPortrait",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "player_portrait"
+                ]    
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "player_portraits"
+            }
+        },
+        {
+            "ruleName": "CopyGuiStyle",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "label_style",
+                    "text_entry_box_style",
+                    "list_box_style",
+                    "reflect_box_style",
+                    "drop_box_style",
+                    "scroll_bar_style",
+                    "button_style"
+                ]    
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "gui"
+            }
+        },
+        {
+            "ruleName": "CopyEntityManifest",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "entity_manifest"
+                ]    
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "entities"
+            }
+        },
+        {
+            "ruleName": "CopyGdpr",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "gdpr_accept_data"
+                ]    
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "gdpr"
+            }
+        },
+        {
+            "ruleName": "CopyWelcome",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "welcome_message"
+                ]    
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "welcome"
+            }
+        }        
+    ]
+}
