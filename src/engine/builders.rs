@@ -82,7 +82,7 @@ pub fn make_destination_file_path_for_file(destination_root_folder_path: &std::p
 }
 
 #[enum_dispatch(BuildFile)]
-#[derive(Serialize, Deserialize, Hash)]
+#[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 #[serde(rename_all = "camelCase")]
 #[serde(tag = "type")]

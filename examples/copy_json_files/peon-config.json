@@ -1,0 +1,36 @@
+{
+    "ignores": [
+        "**/peon-config.json"
+    ],
+    "rules":
+    [
+        {
+            "ruleName": "CopyPlayer",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "player"
+                ]    
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "entities",
+                "schemaFileName": "player-schema.json"                
+            }
+        },
+        {
+            "ruleName": "CopyWeapon",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "weapon"
+                ]    
+            },
+            "builder": {
+                "type": "copyJsonFile",
+                "destinationFolder": "entities",
+                "schemaFileName": "weapon-schema.json"  
+            }
+        }            
+    ]
+}

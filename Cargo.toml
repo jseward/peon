@@ -5,6 +5,7 @@ edition = "2021"
 
 [dependencies]
 anyhow = "1.0.94"
+blake2 = "0.10.6"
 bstr = "1.11.0"
 chrono = "0.4.38"
 clap = { version = "4.5.21", features = ["derive"] }
@@ -12,6 +13,7 @@ crossbeam-channel = "0.5.13"
 dunce = "1.0.5"
 enum_dispatch = "0.3.13"
 env_logger = "0.11.5"
+file-hashing = "0.1.2"
 glob = "0.3.1"
 ignore = "0.4.23"
 jsonschema = "0.26.1"

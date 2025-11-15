@@ -1,0 +1,21 @@
+{
+    "ignores": [
+        "**/peon-config.json"
+    ],
+    "rules":
+    [
+        {
+            "ruleName": "CopyTxt",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "txt"
+                ]    
+            },
+            "builder": {
+                "type": "copyFile",
+                "destinationFolder": "txt"
+            }
+        }    
+    ]
+}

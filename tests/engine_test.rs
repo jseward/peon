@@ -72,27 +72,19 @@ impl Fixture {
     }
 
     pub fn get_source_folder_path(&self) -> PathBuf {
-        let mut source_folder_path = self.root_folder_path.clone();
-        source_folder_path.push("source");
-        source_folder_path
+        PathBuf::from_iter([self.root_folder_path.clone(), "src".into()])
     }
 
     pub fn get_destination_folder_path(&self) -> PathBuf {
-        let mut destination_folder_path = self.root_folder_path.clone();
-        destination_folder_path.push("destination");
-        destination_folder_path
+        PathBuf::from_iter([self.root_folder_path.clone(), "dst".into()])
     }
 
     pub fn get_config_file_path(&self) -> PathBuf {
-        let mut config_file_path = self.root_folder_path.clone();
-        config_file_path.push(peon::engine::DEFAULT_CONFIG_FILE_NAME);
-        config_file_path
+        PathBuf::from_iter([self.root_folder_path.clone(), peon::engine::DEFAULT_CONFIG_FILE_NAME.into()])        
     }
 
     pub fn get_history_file_path(&self) -> PathBuf {
-        let mut history_file_path = self.root_folder_path.clone();
-        history_file_path.push(peon::engine::DEFAULT_HISTORY_FILE_NAME);
-        history_file_path
+        PathBuf::from_iter([self.root_folder_path.clone(), peon::engine::DEFAULT_HISTORY_FILE_NAME.into()])        
     } 
 }
 

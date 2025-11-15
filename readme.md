@@ -1,5 +1,4 @@
 # Peon
-------
 
 A data pipeline tool. 
 
@@ -9,7 +8,7 @@ A data pipeline tool.
 - Support includes A->B->C
 
 ## Builders
----
+
 ### `CopyFile`
 The simplest builder, will copy file and nothing else.
 
@@ -32,8 +31,7 @@ Run arbitrary tool exe that is expected to generate destination file.
 ### `ZipFolder`
 Zip a collection of source files into a single destination file.
 
-# Running Tests
----
+## Running Tests
 
 ```
 cargo test
@@ -43,9 +41,18 @@ or
 cargo nextest run
 ```
 
-# Examples
-----------
+## Examples
+
+All examples should be run from their folder to pickup the appropriate `peon-config.json` by convention. Will also write `peon.history` to that folder by convention. This is not necessary as both config and history can be specified from command line args but simplifies demonstrations here. 
+
+### Copy Files
 
 ```
-cargo run -- -s "C:/src" -d "c:/dst" -c ".peon-config" -t "c:/tools" -j "C:/json_schemas"
+<root>\peon\examples\copy_files> cargo run -- --source src --destination dst
+```
+
+### Copy Json Files
+
+```
+<root>\peon\examples\copy_json_files> cargo run -- --source src --destination dst
 ```
