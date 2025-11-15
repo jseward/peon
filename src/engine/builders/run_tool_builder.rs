@@ -95,8 +95,9 @@ impl BuildFile for RunToolBuilder {
         let mut exe_args = Vec::<String>::new();
         for arg in &self.tool_arguments {
             exe_args.push(match arg.as_str() {
-                "{source}" => context.source_file_path.as_os_str().to_string_lossy().to_string(),
-                "{destination}" => context.destination_file_path.as_os_str().to_string_lossy().to_string(),
+                "{source_file}" => context.source_file_path.as_os_str().to_string_lossy().to_string(),
+                "{destination_file}" => context.destination_file_path.as_os_str().to_string_lossy().to_string(),
+                "{destination_folder}" => context.destination_file_path.parent().unwrap().as_os_str().to_string_lossy().to_string(),
                 _ => arg.to_string()
             });
         }

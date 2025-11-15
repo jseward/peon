@@ -1,0 +1,23 @@
+{
+    "ignores": [
+    ],
+    "rules":
+    [
+        {
+            "ruleName": "RunTool",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "png"
+                ]
+            },
+            "builder": {
+                "type": "runTool",
+                "destinationFolder": "tool_output",
+                "destinationExtension": "dds",
+                "toolName": "texconv.exe",
+                "toolArguments": ["-f", "BC7_UNORM", "-y", "{source_file}", "-o", "{destination_folder}"]
+            }
+        }
+    ]
+}

@@ -202,14 +202,34 @@ Texture types are resolved through a number of rules:
 
 #### Example
 
-Download and place `texconv.exe` from [Texconv](https://github.com/microsoft/DirectXTex/wiki/texconv) into `compile_shaders/tools` folder.
+Download and place `texconv.exe` from [Texconv](https://github.com/microsoft/DirectXTex/wiki/texconv) into `convert_textures/tools` folder.
 
 ```
 <root>\peon\examples\convert_textures> cargo run -- --source src --destination dst --tool-folder-path tools
 ```
 
 ### `RunTool`
-Run arbitrary tool exe that is expected to generate destination file.
+Run arbitrary tool exe that is expected to generate destination file. `toolArguments` can contain templates that will be substituted at runtime : `[source_file, destination_file, destination_folder]`
+
+#### Rule
+```
+{
+    "ruleName": "RunTool",
+    "matcher": {
+        "type": "fileExtension",
+        "fileExtensions": [
+            "png"
+        ]
+    },
+    "builder": {
+        "type": "runTool",
+        "destinationFolder": "tool_output",
+        "destinationExtension": "dds",
+        "toolName": "texconv.exe",
+        "toolArguments": ["-f", "BC7_UNORM", "-y", "{source_file}", "-o", "{destination_folder}"]
+    }
+}
+```
 
 ### `ZipFolder`
 Zip a collection of source files into a single destination file.
@@ -222,26 +242,4 @@ cargo test
 or
 ```
 cargo nextest run
-```
-
-
-
-### Copy Files
-
-```
-<root>\peon\examples\copy_files> cargo run -- --source src --destination dst
-```
-
-### Copy Json Files
-
-```
-<root>\peon\examples\copy_json_files> cargo run -- --source src --destination dst --json-schema-folder-path schemas
-```
-
-### Compile Shaders
-
-Download and place `fxc.exe` from [Fxc](https://learn.microsoft.com/en-us/windows/win32/direct3dtools/fxc) into `compile_shaders/tools` folder.
-
-```
-<root>\peon\examples\compile_shaders> cargo run -- --source src --destination dst --tool-folder-path tools
 ```
