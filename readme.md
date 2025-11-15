@@ -6,6 +6,7 @@ A data pipeline tool.
 - Will build files according to matched rule.
 - Only build files that have changed.
 - Support includes A->B->C
+- Clean destination folder of orphaned files
 
 ## Configuration
 
@@ -141,8 +142,71 @@ Download and place `fxc.exe` from [Fxc](https://learn.microsoft.com/en-us/window
 Resolve texture type and run [Texconv](https://github.com/microsoft/DirectXTex/wiki/texconv) or [Cmft](https://github.com/dariomanesku/cmft) with appropriate flags.
 
 Texture types are resolved through a number of rules:
-1. side-by-side `.mesh_material` files contain explicit texture names.
-2. folder level attributes stored in `.texconv` file.
+
+1. folder level attributes stored in `.texconv` file. This file contains glob patterns for the folder to resolve the texture type.
+```
+{
+    "*.png": "Particle",
+    "*.tga": "Particle"
+}
+```
+
+2. side-by-side `.mesh_material` files contain explicit texture names.
+```
+{
+    "base_color_texture": "foo_clr",
+    "occlusion_roughness_metallic_texture": "foo_orm",
+    "normal_texture": "foo_nrm",
+	"mask_texture": "foo_msk"
+}
+```
+
+#### Rule
+```
+{
+    "ruleName": "ConvertTexture",
+    "matcher": {
+        "type": "fileExtension",
+        "fileExtensions": [
+            "png",
+            "tga",
+            "smaa_dds"
+        ]
+    },
+    "builder": {
+        "type": "convertTexture",
+        "destinationFolder": "textures",
+        "destinationExtension": "dds",
+        "texConv": {
+            "exeName": "texconv.exe",
+            "formats": {
+                "StandardColor": "BC7_UNORM",
+                "MeshColor": "BC7_UNORM",
+                "MeshOrm": "BC7_UNORM",
+                "MeshNormal": "BC5_SNORM",
+                "MeshMask": "BC7_UNORM",
+                "Particle": "BC7_UNORM",
+                "SMAAArea": "BC5_UNORM",
+                "SMAASearch": "BC4_UNORM"
+            }
+        },
+        "cmft": {
+            "exeName": "cmft.exe",
+            "textureTypes": [
+                "SkyboxPanoramicColor"
+            ]
+        }
+    }
+}
+```
+
+#### Example
+
+Download and place `texconv.exe` from [Texconv](https://github.com/microsoft/DirectXTex/wiki/texconv) into `compile_shaders/tools` folder.
+
+```
+<root>\peon\examples\convert_textures> cargo run -- --source src --destination dst --tool-folder-path tools
+```
 
 ### `RunTool`
 Run arbitrary tool exe that is expected to generate destination file.

@@ -1,0 +1,6 @@
+{
+    "base_color_texture": "foo_clr",
+    "occlusion_roughness_metallic_texture": "foo_orm",
+    "normal_texture": "foo_nrm",
+	"mask_texture": "foo_msk"
+}

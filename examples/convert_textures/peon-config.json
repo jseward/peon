@@ -1,0 +1,44 @@
+{
+    "ignores": [
+        "**/*.texconv",
+        "**/*.hlsli"
+    ],
+    "rules":
+    [
+        {
+            "ruleName": "ConvertTexture",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "png",
+                    "tga",
+                    "smaa_dds"
+                ]
+            },
+            "builder": {
+                "type": "convertTexture",
+                "destinationFolder": "textures",
+                "destinationExtension": "dds",
+                "texConv": {
+                    "exeName": "texconv.exe",
+                    "formats": {
+                        "StandardColor": "BC7_UNORM",
+                        "MeshColor": "BC7_UNORM",
+                        "MeshOrm": "BC7_UNORM",
+                        "MeshNormal": "BC5_SNORM",
+                        "MeshMask": "BC7_UNORM",
+                        "Particle": "BC7_UNORM",
+                        "SMAAArea": "BC5_UNORM",
+                        "SMAASearch": "BC4_UNORM"
+                    }
+                },
+                "cmft": {
+                    "exeName": "cmft.exe",
+                    "textureTypes": [
+                        "SkyboxPanoramicColor"
+                    ]
+                }
+            }
+        }
+    ]
+}

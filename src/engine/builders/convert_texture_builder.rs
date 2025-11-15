@@ -14,6 +14,8 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use folder_attributes::FolderAttributes;
 
+use crate::engine::builders::run_tool_builder::RunToolError;
+
 use super::*;
 use super::copy_file_builder::copy_file;
 use super::run_tool_builder::run_tool;
@@ -31,13 +33,17 @@ enum TextureTypeTool {
 #[derive(Debug, Error)]
 enum ConvertTextureError {
     SideBySideSourceTextureFileWithDestinationExtension,
-    FailedToRunTool,
+    FailedToRunTool(RunToolError),
     FailedToRenameFile
 }
 
 impl std::fmt::Display for ConvertTextureError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{:?}", self)
+        match self {
+            ConvertTextureError::SideBySideSourceTextureFileWithDestinationExtension => write!(f, "SideBySideSourceTextureFileWithDestinationExtension"),
+            ConvertTextureError::FailedToRunTool(e) => write!(f, "FailedToRunTool: {}", e),
+            ConvertTextureError::FailedToRenameFile => write!(f, "FailedToRenameFile"),
+        }
     }
 }
 
@@ -72,8 +78,8 @@ impl TexConvTool {
         let destiation_path_arg = format!("{}", destination_folder_path.as_os_str().to_string_lossy());
         let exe_args = ["-f", format_arg.as_str(), "-y", source_path_arg.as_str(), "-o", destiation_path_arg.as_str()];
         let run_tool_result = run_tool(tool_folder_path, self.exe_name.as_str(), &exe_args);
-        if run_tool_result.is_err() {
-            return Err(ConvertTextureError::FailedToRunTool);
+        if let Some(run_tool_err) = run_tool_result.err() {
+            return Err(ConvertTextureError::FailedToRunTool(run_tool_err));
         }
 
         let mut texconv_out_path = destination_folder_path.clone();
@@ -111,8 +117,8 @@ impl CmftTool {
         let output_path_arg = format!("{}", destination_file_path_no_ext.as_os_str().to_string_lossy());
         let exe_args = ["--input", input_path_arg.as_str(), "--filter", "none", "--outputNum", "1", "--output0", output_path_arg.as_str(), "--output0params", "dds,bgra8,cubemap"];
         let run_tool_result = run_tool(tool_folder_path, &self.exe_name, &exe_args);
-        if run_tool_result.is_err() {
-            return Err(ConvertTextureError::FailedToRunTool);
+        if let Some(run_tool_err) = run_tool_result.err() {
+            return Err(ConvertTextureError::FailedToRunTool(run_tool_err));
         }        
 
         Ok(())
