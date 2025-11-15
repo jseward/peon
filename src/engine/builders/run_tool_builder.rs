@@ -19,28 +19,31 @@ pub struct RunToolBuilder {
 #[derive(Debug, Error)]
 pub enum RunToolError {    
     FolderPathNotProvided,
-    ExeNotFound,
+    ExeNotFound(String),
     FailedToStart,
     BadExitStatus
 }
 
 impl std::fmt::Display for RunToolError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{:?}", self)
+        match self {
+            RunToolError::FolderPathNotProvided => write!(f, "ToolFolderPathNotProvided. use --tool-folder-path"),
+            RunToolError::ExeNotFound(p) => write!(f, "ToolExeNotFound '{}'", p),
+            RunToolError::FailedToStart => write!(f, "ToolFailedToStart"),
+            RunToolError::BadExitStatus => write!(f, "ToolBadExitStatus"),
+        }
     }
 }
 
 pub fn run_tool(tool_folder_path : &Option<PathBuf>, exe_name : &str, exe_args: &[&str]) -> Result<(), RunToolError> {
     if tool_folder_path.is_none() {
-        log::error!("No tool_folder_path provided!");
         return Err(RunToolError::FolderPathNotProvided);
     }
 
     let mut exe_path = tool_folder_path.as_ref().unwrap().clone();
     exe_path.push(exe_name);
     if !exe_path.is_file() {
-        log::error!("Tool exe not found : '{}'", exe_path.display());
-        return Err(RunToolError::ExeNotFound);
+        return Err(RunToolError::ExeNotFound(exe_path.display().to_string()));
     }
 
     log::debug!("Running '{} {}'", exe_path.display(), exe_args.join(" "));

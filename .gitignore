@@ -1,4 +1,5 @@
 /target
 /tests_sandbox
 /examples/**/dst/
+/examples/**/tools/
 /examples/**/peon.history

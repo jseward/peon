@@ -1,0 +1,39 @@
+{
+    "ignores": [
+        "**/*.hlsli"
+    ],
+    "rules":
+    [
+        {
+            "ruleName": "CompileShader",
+            "matcher": {
+                "type": "fileExtension",
+                "fileExtensions": [
+                    "hlsl"
+                ]
+            },
+            "builder": {
+                "type": "compileShader",
+                "destinationFolder": "shaders",
+                "destinationExtension": "fxco",
+                "fxcExeName": "fxc.exe",
+                "vertexShader": {
+                    "postfixes": ["_vs", "VS"],
+                    "profile": "vs_5_0"
+                },
+                "pixelShader": {
+                    "postfixes": ["_ps", "PS"],
+                    "profile": "ps_5_0"
+                },
+                "computeShader": {
+                    "postfixes": ["_cs"],
+                    "profile": "cs_5_0"
+                },
+                "enableStrictMode": true,
+                "enableWarningsAsErrors": true,
+                "enableDebuggingInformation": false,
+                "enableOptimizations": true
+            }
+        }  
+    ]
+}

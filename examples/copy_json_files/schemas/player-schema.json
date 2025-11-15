@@ -1,3 +1,9 @@
 {
-    "name2": "string"
+    "type": "object",
+    "properties": {
+        "name": {
+            "type": "string"
+        }
+    },
+    "required": ["name"]
 }

@@ -1,2 +1,9 @@
 {
+    "type": "object",
+    "properties": {
+        "damage": {
+            "type": "integer"
+        }
+    },
+    "required": ["damage"]
 }
