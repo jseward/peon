@@ -1,0 +1,19 @@
+{
+    "ignores": [
+    ],
+    "rules":
+    [
+        {
+            "ruleName": "ZipFolder",
+            "matcher": {
+                "type": "folderName",
+                "folderName": "foo"
+            },
+            "builder": {
+                "type": "zipFolder",
+                "destinationFolder": "zipped_folders",
+                "destinationExtension": "zip"
+            }
+        }
+    ]
+}

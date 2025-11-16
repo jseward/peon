@@ -1,12 +1,12 @@
 # Peon
 
-A data pipeline tool. 
+A data pipeline tool written in Rust.
 
 - Given a collection of loose and unorganized files will match and group them into a structured destination folder.
 - Will build files according to matched rule.
 - Only build files that have changed.
-- Support includes A->B->C
-- Clean destination folder of orphaned files
+- Support includes A->B->C.
+- Clean destination folder of orphaned files.
 
 ## Configuration
 
@@ -231,8 +231,37 @@ Run arbitrary tool exe that is expected to generate destination file. `toolArgum
 }
 ```
 
+#### Example
+
+Download and place `texconv.exe` from [Texconv](https://github.com/microsoft/DirectXTex/wiki/texconv) into `run_tool/tools` folder.
+
+```
+<root>\peon\examples\run_tool> cargo run -- --source src --destination dst --tool-folder-path tools
+```
+
 ### `ZipFolder`
 Zip a collection of source files into a single destination file.
+
+#### Rule
+```
+{
+    "ruleName": "ZipFolder",
+    "matcher": {
+        "type": "folderName",
+        "folderName": "foo"
+    },
+    "builder": {
+        "type": "zipFolder",
+        "destinationFolder": "zipped_folders",
+        "destinationExtension": ".zip"
+    }
+}
+```
+
+#### Example
+```
+<root>\peon\examples\zip_folder> cargo run -- --source src --destination dst
+```
 
 ## Running Tests
 
